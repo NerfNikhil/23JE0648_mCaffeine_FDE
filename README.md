@@ -4,14 +4,14 @@
 An Operations Executive uploads a purchase order, corrects extracted data and sends it to Finance. Finance approves or rejects with a reason. A rejected PO returns to its creator for correction. Every decision records the actor and server time.
 
 **Repository name** `23JE0648_mCaffeine_FDE`  
-**Live URL** Pending deployment. Replace this line with the verified public URL before submission.
+**Live URL** https://pep-order-desk.onrender.com
 
 | Reviewer username | Role | Demo password |
 |---|---|---|
-| creator1 | Creator | Set at deployment |
-| creator2 | Creator | Set at deployment |
-| approver1 | Approver | Set at deployment |
-| lead1 | Creator and Approver | Set at deployment |
+| creator1 | Creator | iBUBx4Urdfilk7Bv |
+| creator2 | Creator | YrWxO_UR5ojLqN_7 |
+| approver1 | Approver | LINUWqyNBNA--wB4 |
+| lead1 | Creator and Approver | rbEQAbWngXWNip37 |
 
 Replace these four password cells with the reviewer-only test logins after deployment. Use synthetic documents in the public demo. Infrastructure credentials belong only in the host environment.
 
@@ -65,3 +65,20 @@ The browser sends the PDF plus a CSRF token. The backend verifies the session, C
 `app.py` enforces authentication, ownership, allowed transitions and CSRF on the server. Missing sessions get 401. A forbidden role or self-decision gets 403. Viewing another creator’s private PO gets 404 to conceal its existence. Approvers see the submitted queue. Only owners can edit drafts and rejections. Decisions use a conditional update on status and version. Concurrent or stale decisions get 409. That update and the append-only history entry share one transaction. An approved PO is final.
 
 `backend.py` implements bcrypt, hashed opaque sessions, database transactions and file storage. `purchase.py` isolates extraction and validation. Jinja renders HTML, and plain JavaScript handles uploads and field feedback. No starter template. If approvals fail, check database readiness via `/health`, then the status code and timestamped server logs. A 403 points to account role or ownership, 409 to a changed order, and a 500/503 requires checking database access or service configuration before retrying. Confirm history before repeating a decision. A process crash between storage upload and DB commit can leave an orphaned object. A production follow-up would reconcile orphans and add login rate limiting.
+
+### Live deployment and testing
+
+The application is deployed on Render using Supabase PostgreSQL and private object storage.
+
+The following functionality has been manually tested on the live application:
+
+- User authentication and role-based dashboard visibility.
+- Digital PDF extraction and editable purchase order details.
+- Detection of the ₹18,000 total mismatch.
+- Correction, submission and approval of purchase orders.
+- Duplicate purchase order prevention across users.
+- Manual entry fallback for unreadable PDFs.
+- Rejection, correction, resubmission and approval.
+- Self-approval controls for users with both roles in the UI.
+
+The application uses Render's free instance, so the initial request after inactivity may take 50 seconds or more.

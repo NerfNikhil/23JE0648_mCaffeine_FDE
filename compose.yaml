@@ -1,0 +1,14 @@
+services:
+  desk:
+    build: .
+    command: python app.py
+    environment:
+      APP_MODE: local
+      BIND: 0.0.0.0
+      DATA_DIR: /home/desk/data
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - desk-data:/home/desk/data
+volumes:
+  desk-data:

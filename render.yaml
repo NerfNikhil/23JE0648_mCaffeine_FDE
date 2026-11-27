@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: pep-order-desk
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: APP_MODE
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: STORAGE_URL
+        sync: false
+      - key: STORAGE_BUCKET
+        sync: false
+      - key: STORAGE_KEY
+        sync: false
+      - key: CREATOR1_PASSWORD
+        sync: false
+      - key: CREATOR2_PASSWORD
+        sync: false
+      - key: APPROVER1_PASSWORD
+        sync: false
+      - key: LEAD1_PASSWORD
+        sync: false

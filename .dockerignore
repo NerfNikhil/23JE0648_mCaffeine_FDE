@@ -1,0 +1,7 @@
+.git
+.local
+.env
+.venv
+ai-session
+__pycache__
+samples
